@@ -38,6 +38,7 @@ def get_hh_vacancies(language):
 
     vacancies = []
     page = 0
+    vacancies_found = 0
 
     while True:
         params["page"] = page
@@ -47,12 +48,15 @@ def get_hh_vacancies(language):
 
         vacancies.extend(hh_responce.get("items", []))
 
+        if page == 0:
+            vacancies_found = hh_responce.get("found", 0)
+
         if not hh_responce.get("pages") or page >= hh_responce["pages"]:
             break
 
         page += 1
 
-    return vacancies
+    return vacancies, vacancies_found
 
 
 def predict_rub_salary_hh(vacancies):
@@ -82,11 +86,11 @@ def get_salary_stats_hh(languages):
     stats = {}
 
     for language in languages:
-        vacancies = get_hh_vacancies(language)
+        vacancies, vacancies_found = get_hh_vacancies(language)
         salaries = predict_rub_salary_hh(vacancies)
 
         stats[language] = {
-            "vacancies_found": len(vacancies),
+            "vacancies_found": vacancies_found,
             "vacancies_processed": len(salaries),
             "average_salary": int(sum(salaries)/len(salaries)) if salaries else None
         }
@@ -110,6 +114,7 @@ def get_sj_vacancies(language, superjob_secret_key):
     vacancies = []
     page = 0
     more = True
+    vacancies_found = 0
 
     while more:
         params["page"] = page
@@ -118,10 +123,14 @@ def get_sj_vacancies(language, superjob_secret_key):
         sj_responce = response.json()
 
         vacancies.extend(sj_responce.get("objects", []))
+
+        if page == 0:
+            vacancies_found = sj_responce.get("total", 0)
+
         more = sj_responce.get("more", False)
         page += 1
 
-    return vacancies
+    return vacancies, vacancies_found
 
 
 def predict_rub_salary_sj(vacancies):
@@ -148,11 +157,11 @@ def get_salary_stats_sj(languages, superjob_secret_key):
     stats = {}
 
     for language in languages:
-        vacancies = get_sj_vacancies(language, superjob_secret_key)
+        vacancies, vacancies_found = get_sj_vacancies(language, superjob_secret_key)
         salaries = predict_rub_salary_sj(vacancies)
 
         stats[language] = {
-            "vacancies_found": len(vacancies),
+            "vacancies_found": vacancies_found,
             "vacancies_processed": len(salaries),
             "average_salary": int(sum(salaries)/len(salaries)) if salaries else None
         }
