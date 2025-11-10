@@ -59,7 +59,7 @@ def get_hh_vacancies(language):
     return vacancies, vacancies_found
 
 
-def predict_rub_salary_hh(vacancies):
+def predict_rub_salaries_hh(vacancies):
     '''Ожидаемая зп с HeadHunter'''
     salaries = []
 
@@ -87,7 +87,7 @@ def get_salary_stats_hh(languages):
 
     for language in languages:
         vacancies, vacancies_found = get_hh_vacancies(language)
-        salaries = predict_rub_salary_hh(vacancies)
+        salaries = predict_rub_salaries_hh(vacancies)
 
         stats[language] = {
             "vacancies_found": vacancies_found,
@@ -133,7 +133,7 @@ def get_sj_vacancies(language, superjob_secret_key):
     return vacancies, vacancies_found
 
 
-def predict_rub_salary_sj(vacancies):
+def predict_rub_salaries_sj(vacancies):
     '''Ожидаемая зп с SuperJob'''
     salaries = []
 
@@ -158,7 +158,7 @@ def get_salary_stats_sj(languages, superjob_secret_key):
 
     for language in languages:
         vacancies, vacancies_found = get_sj_vacancies(language, superjob_secret_key)
-        salaries = predict_rub_salary_sj(vacancies)
+        salaries = predict_rub_salaries_sj(vacancies)
 
         stats[language] = {
             "vacancies_found": vacancies_found,
