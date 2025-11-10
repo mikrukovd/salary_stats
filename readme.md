@@ -16,7 +16,10 @@
 ```bash
 pip install -r requirements.txt
 ```
-3. Создайте файл .env и добавьте API ключ SuperJob
+3. Создайте файл .env
+```bash
+SUPERJOB_API_KEY
+```
 
 ## Как получить ключ SuperJob
 
